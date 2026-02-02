@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folleto: Recarga Cerebral - Talleres de Sueño y Psicomotricidad</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #0f2744;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .portada {
+            background: linear-gradient(135deg, #1e3a5f 0%, #ffd700 150%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid #ffd700;
+        }
+        
+        .portada::before {
+            content: "😴";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            transform: rotate(-15deg);
+        }
+        
+        .portada h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+        }
+        
+        .portada .subtitle {
+            font-size: 1.3em;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 20px;
+            border: 2px solid white;
+        }
+        
+        .intro-talleres {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.95);
+            color: #1e3a5f;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            text-align: left;
+        }
+        
+        .intro-talleres h2 {
+            color: #d62728;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .seccion-taller {
+            padding: 40px;
+            position: relative;
+        }
+        
+        .seccion-taller:nth-child(odd) {
+            background: #1a3a5c;
+        }
+        
+        .numero-taller {
+            font-size: 4em;
+            font-weight: 900;
+            color: #ffd700;
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            right: 40px;
+        }
+        
+        .titulo-taller {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitulo-taller {
+            color: #90ee90;
+            font-size: 1.2em;
+            font-style: italic;
+            margin-bottom: 25px;
+            padding-left: 50px;
+        }
+        
+        .caja-objetivo {
+            background: rgba(255,215,0,0.2);
+            border-left: 5px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+        }
+        
+        .caja-objetivo h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .caja-guia {
+            background: rgba(144,238,144,0.1);
+            border: 2px solid #90ee90;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+        
+        .caja-guia h3 {
+            color: #90ee90;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .caja-guia ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .caja-guia li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .caja-guia li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .caja-desarrollo {
+            background: rgba(255,255,255,0.95);
+            color: #1e3a5f;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .caja-desarrollo h3 {
+            color: #d62728;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instruccion-narrador {
+            background: #1e3a5f;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ffd700;
+            font-style: italic;
+        }
+        
+        .instruccion-narrador strong {
+            color: #ffd700;
+        }
+        
+        .dato-curioso {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 4px dashed white;
+            position: relative;
+        }
+        
+        .dato-curioso::before {
+            content: "💡";
+            font-size: 3em;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .dato-curioso h3 {
+            margin-top: 20px;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background: #0a1c2e;
+            padding: 30px;
+            text-align: center;
+            border-top: 5px solid #ffd700;
+        }
+        
+        .icono-taller {
+            font-size: 1.5em;
+        }
+        
+        .tiempo-ejercicio {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3a5f;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .portada h1 { font-size: 2.5em; }
+            .titulo-taller { font-size: 1.5em; }
+            .numero-taller { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="portada">
+            <h1>RECARGA CEREBRAL</h1>
+            <div class="subtitle">Talleres prácticos para recuperar tu sueño y coordinación</div>
+            
+            <div class="intro-talleres">
+                <h2>🎯 Objetivo del Folleto</h2>
+                <p style="font-size: 1.1em; margin-bottom: 15px;">
+                    Este folleto tiene como propósito <strong>concientizar a los estudiantes de tercer año de bachillerato</strong> sobre los efectos negativos del déficit de sueño en sus habilidades psicomotrices, rendimiento académico y bienestar general.
+                </p>
+                <p style="font-size: 1.05em;">
+                    A través de <strong>tres talleres prácticos</strong>, se busca que los estudiantes experimenten de manera directa las diferencias entre un estado de fatiga crónica y uno de descanso restaurador, desarrollando hábitos saludables de higiene del sueño que mejoren su coordinación motora, tiempo de reacción y capacidad de concentración.
+                </p>
+            </div>
+        </section>
+
+        <section class="seccion-taller">
+            <div class="numero-taller">01</div>
+            <h2 class="titulo-taller">
+                <span class="icono-taller">🎧</span>
+                Taller 1: El "Reloj de Arena"
+            </h2>
+            <div class="subtitulo-taller">(Oídos que descansan la vista)</div>
+            
+            <div class="caja-objetivo">
+                <h3>🎯 Objetivo</h3>
+                <p>Reducir la fatiga mental y la exposición a la luz azul sustituyendo el consumo de video por contenido auditivo en la hora previa al sueño, favoreciendo la secreción natural de melatonina.</p>
+            </div>
+            
+            <div class="caja-guia">
+                <h3>📋 Guía de Materiales</h3>
+                <ul>
+                    <li>Audífonos (opcionales) o parlante de celular a bajo volumen</li>
+                    <li>Antifaz o pañuelo para cubrir los ojos</li>
+                    <li>Playlist de podcasts relajantes: "Historias de la cripta", "Misterios del sueño", o "Cuentos para adultos"</li>
+                    <li>Temporizador de 15 minutos</li>
+                </ul>
+            </div>
+            
+            <div class="caja-desarrollo">
+                <h3>📝 Desarrollo de la Actividad</h3>
+                
+                <span class="tiempo-ejercicio">⏱️ Duración: 10-15 minutos</span>
+                
+                <p style="margin: 15px 0;">
+                    El estudiante se coloca en una posición cómoda en su cama, apaga todas las luces y se cubre los ojos con el antifaz o pañuelo. Reproduce un podcast de misterio o historia relajante a volumen bajo.
+                </p>
+                
+                <p>
+                    Durante los primeros 5 minutos, debe mantener los ojos cerrados y enfocarse exclusivamente en los sonidos, intentando visualizar mentalmente los escenarios descritos: los colores de la habitación del protagonista, la temperatura del ambiente, las texturas de los objetos.
+                </p>
+                
+                <div class="instruccion-narrador">
+                    <strong>🗣️ Instrucción para el estudiante:</strong><br>
+                    "No solo escuches, intenta ver en tu mente el color de la ropa de los personajes, el olor del bosque o el silencio de la noche. Tu cerebro está creando imágenes sin necesidad de una pantalla. Esta es la señal de que tu mente se está preparando para el sueño restaurador."
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-taller">
+            <div class="numero-taller">02</div>
+            <h2 class="titulo-taller">
+                <span class="icono-taller">🪟</span>
+                Taller 2: El "Mirador Nocturno"
+            </h2>
+            <div class="subtitulo-taller">(Despertar la visión lejana)</div>
+            
+            <div class="caja-objetivo">
+                <h3>🎯 Objetivo</h3>
+                <p>Ejercitar la visión lejana y relajar el músculo ciliar para contrarrestar la fatiga ocular y mental provocada por el enfoque constante a menos de 30 cm (celular, libros, computadora).</p>
+            </div>
+            
+            <div class="caja-guia">
+                <h3>📋 Guía de Materiales</h3>
+                <ul>
+                    <li>Bitácora de sueño (cuaderno pequeño)</li>
+                    <li>Lápiz o bolígrafo</li>
+                    <li>Acceso a una ventana con vista despejada (mínimo 6 metros de distancia)</li>
+                    <li>Preferiblemente horario: atardecer o anochecer</li>
+                </ul>
+            </div>
+            
+            <div class="caja-desarrollo">
+                <h3>📝 Desarrollo de la Actividad</h3>
+                
+                <span class="tiempo-ejercicio">⏱️ Duración: 5-10 minutos</span>
+                
+                <p style="margin: 15px 0;">
+                    El estudiante actúa como un "observador de largo alcance". Debe posicionarse frente a una ventana con vista despejada y, sin acercarse al vidrio, identificar 5 objetos distantes: un letrero, la copa de un árbol, una antena, una estrella brillante, el contorno de una casa lejana.
+                </p>
+                
+                <p>
+                    En su bitácora, debe dibujar rápidamente cada objeto y escribir a qué distancia estima que se encuentra. Este ejercicio obliga a los músculos oculares a desacostumbrarse del enfoque cercano y reconectar con el espacio tridimensional real.
+                </p>
+                
+                <div class="instruccion-narrador">
+                    <strong>🗣️ Instrucción para el estudiante:</strong><br>
+                    "Tu vista ha estado todo el día 'encarcelada' entre 20 y 30 centímetros (celular y libros). Ahora estás liberándola. Al dibujar y estimar distancias, estás entrenando a tu cerebro para procesar el espacio real, no el virtual. Esto reduce la tensión que acumulas durante el día."
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-taller">
+            <div class="numero-taller">03</div>
+            <h2 class="titulo-taller">
+                <span class="icono-taller">🎭</span>
+                Taller 3: El "Teatro de Manos"
+            </h2>
+            <div class="subtitulo-taller">(Coordenadas en la oscuridad)</div>
+            
+            <div class="caja-objetivo">
+                <h3>🎯 Objetivo</h3>
+                <p>Aumentar la frecuencia de parpadeo, relajar la convergencia ocular y mejorar la coordinación mano-ojo mediante el uso de espacios amplios, luz cálida indirecta y movimientos precisos de las manos.</p>
+            </div>
+            
+            <div class="caja-guia">
+                <h3>📋 Guía de Materiales</h3>
+                <ul>
+                    <li>Una linterna de luz cálida (amarilla, no blanca fría)</li>
+                    <li>Pared blanca o sábana blanca tensada</li>
+                    <li>Guía de figuras con las manos (perro, conejo, águila, serpiente)</li>
+                    <li>Espacio oscuro (se apagan todas las luces)</li>
+                </ul>
+            </div>
+            
+            <div class="caja-desarrollo">
+                <h3>📝 Desarrollo de la Actividad</h3>
+                
+                <span class="tiempo-ejercicio">⏱️ Duración: 10 minutos</span>
+                
+                <p style="margin: 15px 0;">
+                    El estudiante se convierte en el "director de teatro de sombras". Debe apagar todas las luces del cuarto, usar solo la linterna de luz cálida apuntando hacia la pared, y proyectar historias usando las figuras con las manos.
+                </p>
+                
+                <p>
+                    Debe crear una narrativa corta (2-3 minutos) utilizando al menos 3 figuras diferentes. El desafío es coordinar el movimiento de las manos para que las sombras sean nítidas mientras cuenta la historia. Al alejarse de la luz azul directa de pantallas y usar luz reflejada en la pared, el ojo entra en un estado de reposo dinámico.
+                </p>
+                
+                <div class="instruccion-narrador">
+                    <strong>🗣️ Instrucción para el estudiante:</strong><br>
+                    "Tus manos están creando personajes, no solo deslizándose por una pantalla. Siente cómo tus ojos parpadean más naturalmente porque no hay luz azul directa. Estás entrenando coordinación mano-ojo sin fatigar tu vista. Este es el tipo de actividad que prepara tu cerebro para el sueño profundo."
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-taller" style="background: #1e3a5f;">
+            <div class="dato-curioso" style="margin: 0;">
+                <h3>🧠 Recuerda</h3>
+                <p style="font-size: 1.2em; font-weight: 600;">
+                    Realizar estos tres talleres durante 21 días consecutivos ayuda a establecer una <strong>rutina de higiene del sueño</strong> que mejora significativamente la coordinación psicomotriz, el tiempo de reacción y el rendimiento académico.
+                </p>
+            </div>
+        </section>
+
+        <section class="footer">
+            <h3>📚 Anexo 14.5 - Talleres de Intervención</h3>
+            <p style="margin: 15px 0; font-size: 0.9em;">
+                Proyecto de Grado: Alteraciones Psicomotrices por Déficit de Sueño<br>
+                <span style="font-size: 0.85em; opacity: 0.8;">Unidad Educativa "Águilas de Cristo" - Guayaquil, Ecuador</span><br>
+                <strong>Walter Emmanuel Betty Aveiga - 2025-2026</strong>
+            </p>
+            <div style="margin-top: 20px; font-size: 0.8em; opacity: 0.7;">
+                💤 Duerme bien, vive mejor, coordina perfecto 💤
+            </div>
+        </section>
+    </div>
+</body>
+</html>
